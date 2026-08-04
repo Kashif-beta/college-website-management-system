@@ -1,0 +1,174 @@
+/* src/admin/admin-theme.css */
+/* Admin uses the same CSS variables from index.css */
+
+.admin-panel {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Login background - always dark gradient regardless of theme */
+.admin-login-bg {
+  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Admin inputs */
+.admin-input {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-text-primary);
+  transition: all 0.3s ease;
+}
+.admin-input::placeholder {
+  color: var(--color-text-muted);
+}
+.admin-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+/* Premium button */
+.btn-premium {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-secondary));
+  color: #ffffff;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--color-accent-glow);
+}
+.btn-premium:active {
+  transform: translateY(0);
+}
+
+/* Sidebar transitions */
+.sidebar-transition {
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  color: var(--color-text-muted);
+}
+.sidebar-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(to bottom, var(--color-accent), var(--color-accent-secondary));
+  border-radius: 0 4px 4px 0;
+  transition: transform 0.3s ease;
+}
+.sidebar-item:hover::before,
+.sidebar-item.active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+.sidebar-item:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-hover);
+}
+.sidebar-item.active {
+  background-color: var(--color-accent-glow);
+  color: var(--color-text-primary);
+}
+
+/* Stat cards */
+.stat-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-secondary));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.stat-card:hover::after {
+  opacity: 1;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+  border-color: var(--color-accent);
+}
+
+/* Admin table */
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.admin-table th {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border-default);
+  color: var(--color-text-primary);
+}
+.admin-table tr:hover td {
+  background-color: var(--color-bg-hover);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 5px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 20px var(--color-accent-glow); }
+}
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Admin header & sidebar surfaces */
+.admin-header {
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-default);
+  backdrop-filter: blur(20px);
+}
+.admin-sidebar {
+  background-color: var(--color-bg-secondary);
+  border-right: 1px solid var(--color-border-default);
+}

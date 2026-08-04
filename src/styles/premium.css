@@ -1,0 +1,104 @@
+/* ============================================================
+   XYZ College — Premium Design System
+   Import this once in your root (main.jsx / index.jsx / App.jsx):
+       import "./styles/premium.css";
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #0b1220;        /* deep ink navy — hero / sidebar */
+  --ink-800: #131b2e;    /* raised ink surface */
+  --ink-600: #3b4254;    /* body text on paper */
+  --gold: #c9a24b;       /* brass / gold accent — the one accent color */
+  --gold-soft: #e8d9b0;  /* pale gold for tints */
+  --paper: #faf7f0;      /* warm cream page background */
+  --paper-card: #ffffff; /* card surface */
+  --muted: #8a93a6;      /* secondary text */
+  --line: #e7e1d3;       /* hairline rule on paper */
+  color-scheme: light;
+}
+
+/* ---------- Dark mode ----------
+   Toggled by setting data-theme="dark" on <html> (see ThemeContext.jsx).
+   Every page/component was built on these variables, so this swap alone
+   re-themes the whole site — no per-component changes needed. */
+[data-theme="dark"] {
+  --ink: #05070c;
+  --ink-800: #0d1420;
+  --ink-600: #d3d8e4;
+  --gold: #d8b568;
+  --gold-soft: #6b5a30;
+  --paper: #0f141f;
+  --paper-card: #161d2c;
+  --muted: #8891a3;
+  --line: #262f42;
+  color-scheme: dark;
+}
+
+/* Low-specificity fallback so background/text/border swap smoothly on
+   theme toggle, without fighting any more specific Tailwind transition
+   utility already applied to an element. */
+:where(body, div, section, aside, nav, header, footer, main, form, input, textarea, select, button, li, a) {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.4s;
+  transition-timing-function: ease;
+}
+
+.font-display { font-family: "Fraunces", ui-serif, Georgia, serif; }
+.font-body    { font-family: "Manrope", ui-sans-serif, system-ui, sans-serif; }
+.font-num     { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+body { font-family: "Manrope", ui-sans-serif, system-ui, sans-serif; }
+
+/* ---------- Motion ---------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in    { animation: fadeIn 0.5s ease both; }
+.animate-scale-in   { animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-seal-pulse { animation: sealPulse 3.5s ease-in-out infinite; }
+
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--gold-soft) 0%, var(--gold) 25%, var(--gold-soft) 50%, var(--gold) 75%, var(--gold-soft) 100%);
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smooth, global default for anything that transitions */
+a, button, .transition-base {
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease,
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection { background: var(--gold-soft); color: var(--ink); }
